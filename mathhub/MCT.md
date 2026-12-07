@@ -9,9 +9,8 @@
 >
 >等式允许两边都是 $+\infty$，不要求各个 $f_n$ 可积。
 
-```
-Proof 参考 folland，from ChatGPT
-```
+
+Proof 参考 folland, from ChatGPT
 
 **Proof.** 由可测函数列的极限仍可测，$f$ 为非负可测函数。由积分的单调性，$\{\int_X f_n\,d\mu\}$ 单调递增，因此其极限 $L\in[0,\infty]$ 存在。又因 $f_n\le f$，有
 $$

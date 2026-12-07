@@ -1,0 +1,532 @@
+/* ==========================================
+   学习检查
+   保留原有 [!study-check|0/4] 和任务列表写法
+   适用于阅读视图、实时预览中已渲染的检查框
+   每个框支持一个平级任务列表，最多 50 项
+   ========================================== */
+
+/* 外框与颜色 */
+.callout[data-callout="study-check"] {
+  --sc-paper: #fcfcfc;
+  --sc-ink: #171717;
+  --sc-muted: #646464;
+  --sc-border: #e3e3e3;
+  --sc-blue: #5696cc;
+  --sc-track: #ededed;
+
+  --sc-total: 0;
+  --sc-c1: 0;
+  --sc-c2: 0;
+  --sc-c3: 0;
+  --sc-c4: 0;
+  --sc-c5: 0;
+  --sc-c6: 0;
+  --sc-c7: 0;
+  --sc-c8: 0;
+  --sc-c9: 0;
+  --sc-c10: 0;
+  --sc-c11: 0;
+  --sc-c12: 0;
+  --sc-c13: 0;
+  --sc-c14: 0;
+  --sc-c15: 0;
+  --sc-c16: 0;
+  --sc-c17: 0;
+  --sc-c18: 0;
+  --sc-c19: 0;
+  --sc-c20: 0;
+  --sc-c21: 0;
+  --sc-c22: 0;
+  --sc-c23: 0;
+  --sc-c24: 0;
+  --sc-c25: 0;
+  --sc-c26: 0;
+  --sc-c27: 0;
+  --sc-c28: 0;
+  --sc-c29: 0;
+  --sc-c30: 0;
+  --sc-c31: 0;
+  --sc-c32: 0;
+  --sc-c33: 0;
+  --sc-c34: 0;
+  --sc-c35: 0;
+  --sc-c36: 0;
+  --sc-c37: 0;
+  --sc-c38: 0;
+  --sc-c39: 0;
+  --sc-c40: 0;
+  --sc-c41: 0;
+  --sc-c42: 0;
+  --sc-c43: 0;
+  --sc-c44: 0;
+  --sc-c45: 0;
+  --sc-c46: 0;
+  --sc-c47: 0;
+  --sc-c48: 0;
+  --sc-c49: 0;
+  --sc-c50: 0;
+
+  --sc-done: calc(
+    var(--sc-c1) + var(--sc-c2) + var(--sc-c3) +
+    var(--sc-c4) + var(--sc-c5) + var(--sc-c6) +
+    var(--sc-c7) + var(--sc-c8) + var(--sc-c9) +
+    var(--sc-c10) + var(--sc-c11) + var(--sc-c12) +
+    var(--sc-c13) + var(--sc-c14) + var(--sc-c15) +
+    var(--sc-c16) + var(--sc-c17) + var(--sc-c18) +
+    var(--sc-c19) + var(--sc-c20) + var(--sc-c21) +
+    var(--sc-c22) + var(--sc-c23) + var(--sc-c24) +
+    var(--sc-c25) + var(--sc-c26) + var(--sc-c27) +
+    var(--sc-c28) + var(--sc-c29) + var(--sc-c30) +
+    var(--sc-c31) + var(--sc-c32) + var(--sc-c33) +
+    var(--sc-c34) + var(--sc-c35) + var(--sc-c36) +
+    var(--sc-c37) + var(--sc-c38) + var(--sc-c39) +
+    var(--sc-c40) + var(--sc-c41) + var(--sc-c42) +
+    var(--sc-c43) + var(--sc-c44) + var(--sc-c45) +
+    var(--sc-c46) + var(--sc-c47) + var(--sc-c48) +
+    var(--sc-c49) + var(--sc-c50)
+  );
+
+  counter-reset:
+    sc-done var(--sc-done)
+    sc-total var(--sc-total) !important;
+
+  position: relative;
+  display: block !important;
+  box-sizing: border-box !important;
+  padding: .72em .72em .62em !important;
+  margin: 1em 0 !important;
+  border: 1px solid var(--sc-border) !important;
+  border-radius: .75em !important;
+  background: var(--sc-paper) !important;
+  color: var(--sc-ink) !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+  overflow: visible !important;
+}
+
+.callout[data-callout="study-check"]::before,
+.callout[data-callout="study-check"]::after {
+  content: none !important;
+}
+
+/* 标题与进度文字 */
+.callout[data-callout="study-check"] > .callout-title {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  row-gap: .82em !important;
+  align-items: baseline !important;
+  padding: 0 !important;
+  margin: 0 0 .72em !important;
+  background: none !important;
+  color: var(--sc-ink) !important;
+  font-size: 1em !important;
+  line-height: 1.45 !important;
+  font-weight: 600 !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-title > .callout-title-inner {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font: inherit !important;
+}
+
+/* 隐藏默认图标 */
+.callout[data-callout="study-check"]
+> .callout-title > .callout-icon,
+.callout[data-callout="study-check"]
+> .callout-title > .callout-fold {
+  display: none !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-title::after {
+  content: "掌握进度" !important;
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-title::before {
+  content: counter(sc-done) "/" counter(sc-total) !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.callout[data-callout="study-check"]
+> .callout-title::before,
+.callout[data-callout="study-check"]
+> .callout-title::after {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--sc-muted) !important;
+  font-size: .8em !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  transform: none !important;
+}
+
+/* 内容区域 */
+.callout[data-callout="study-check"] > .callout-content {
+  display: block !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--sc-ink) !important;
+  overflow: visible !important;
+}
+
+/* 进度条底轨 */
+.callout[data-callout="study-check"]
+> .callout-content::before {
+  content: "" !important;
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: .31em !important;
+  margin: 0 0 .72em !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--sc-track) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* 蓝色进度 */
+.callout[data-callout="study-check"]
+> .callout-content::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: calc(
+    100% * var(--sc-done) / max(1, var(--sc-total))
+  ) !important;
+  height: .31em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--sc-blue) !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+
+/* 列表排版 */
+.callout[data-callout="study-check"]
+> .callout-content > ul {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 0 0 1.95em !important;
+  min-height: 1.65em;
+  list-style: none !important;
+  line-height: 1.65 !important;
+  color: var(--sc-ink) !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item + li.task-list-item {
+  margin-top: .58em !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item::marker {
+  content: "" !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item::before,
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item::after {
+  content: none !important;
+}
+
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item > p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* 完成后不变灰、不加删除线 */
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item.is-checked,
+.callout[data-callout="study-check"]
+> .callout-content > ul > li.task-list-item.is-checked > * {
+  text-decoration: none !important;
+  opacity: 1 !important;
+  color: var(--sc-ink) !important;
+}
+
+/* 圆形复选框 */
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > input[type="checkbox"],
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > p > input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: block !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  top: .2em !important;
+  left: .1em !important;
+  float: none !important;
+  width: 1.25em !important;
+  height: 1.25em !important;
+  min-width: 1.25em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-size: 1em !important;
+  cursor: pointer;
+  opacity: 1 !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+/* 清除主题自带勾选图案 */
+.callout[data-callout="study-check"]
+input[type="checkbox"]::before,
+.callout[data-callout="study-check"]
+input[type="checkbox"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 黑底白勾 */
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > input[type="checkbox"]:checked,
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > p > input[type="checkbox"]:checked {
+  border-color: var(--sc-ink) !important;
+  background-color: var(--sc-ink) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5 10 17 19 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") !important;
+  background-position: center !important;
+  background-size: 90% 90% !important;
+  background-repeat: no-repeat !important;
+}
+
+.callout[data-callout="study-check"]
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--sc-blue) !important;
+  outline-offset: 3px !important;
+}
+
+/* ==========================================
+   自动统计：按实际任务计算，不读取静态 0/4
+   以下规则请完整保留
+   ========================================== */
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(1)) { --sc-total: 1; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(1) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(1) > p > input[type="checkbox"]:checked) { --sc-c1: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(2)) { --sc-total: 2; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(2) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(2) > p > input[type="checkbox"]:checked) { --sc-c2: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(3)) { --sc-total: 3; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(3) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(3) > p > input[type="checkbox"]:checked) { --sc-c3: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(4)) { --sc-total: 4; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(4) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(4) > p > input[type="checkbox"]:checked) { --sc-c4: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(5)) { --sc-total: 5; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(5) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(5) > p > input[type="checkbox"]:checked) { --sc-c5: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(6)) { --sc-total: 6; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(6) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(6) > p > input[type="checkbox"]:checked) { --sc-c6: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(7)) { --sc-total: 7; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(7) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(7) > p > input[type="checkbox"]:checked) { --sc-c7: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(8)) { --sc-total: 8; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(8) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(8) > p > input[type="checkbox"]:checked) { --sc-c8: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(9)) { --sc-total: 9; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(9) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(9) > p > input[type="checkbox"]:checked) { --sc-c9: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(10)) { --sc-total: 10; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(10) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(10) > p > input[type="checkbox"]:checked) { --sc-c10: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(11)) { --sc-total: 11; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(11) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(11) > p > input[type="checkbox"]:checked) { --sc-c11: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(12)) { --sc-total: 12; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(12) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(12) > p > input[type="checkbox"]:checked) { --sc-c12: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(13)) { --sc-total: 13; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(13) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(13) > p > input[type="checkbox"]:checked) { --sc-c13: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(14)) { --sc-total: 14; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(14) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(14) > p > input[type="checkbox"]:checked) { --sc-c14: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(15)) { --sc-total: 15; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(15) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(15) > p > input[type="checkbox"]:checked) { --sc-c15: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(16)) { --sc-total: 16; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(16) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(16) > p > input[type="checkbox"]:checked) { --sc-c16: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(17)) { --sc-total: 17; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(17) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(17) > p > input[type="checkbox"]:checked) { --sc-c17: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(18)) { --sc-total: 18; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(18) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(18) > p > input[type="checkbox"]:checked) { --sc-c18: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(19)) { --sc-total: 19; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(19) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(19) > p > input[type="checkbox"]:checked) { --sc-c19: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(20)) { --sc-total: 20; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(20) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(20) > p > input[type="checkbox"]:checked) { --sc-c20: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(21)) { --sc-total: 21; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(21) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(21) > p > input[type="checkbox"]:checked) { --sc-c21: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(22)) { --sc-total: 22; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(22) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(22) > p > input[type="checkbox"]:checked) { --sc-c22: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(23)) { --sc-total: 23; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(23) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(23) > p > input[type="checkbox"]:checked) { --sc-c23: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(24)) { --sc-total: 24; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(24) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(24) > p > input[type="checkbox"]:checked) { --sc-c24: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(25)) { --sc-total: 25; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(25) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(25) > p > input[type="checkbox"]:checked) { --sc-c25: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(26)) { --sc-total: 26; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(26) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(26) > p > input[type="checkbox"]:checked) { --sc-c26: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(27)) { --sc-total: 27; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(27) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(27) > p > input[type="checkbox"]:checked) { --sc-c27: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(28)) { --sc-total: 28; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(28) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(28) > p > input[type="checkbox"]:checked) { --sc-c28: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(29)) { --sc-total: 29; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(29) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(29) > p > input[type="checkbox"]:checked) { --sc-c29: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(30)) { --sc-total: 30; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(30) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(30) > p > input[type="checkbox"]:checked) { --sc-c30: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(31)) { --sc-total: 31; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(31) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(31) > p > input[type="checkbox"]:checked) { --sc-c31: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(32)) { --sc-total: 32; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(32) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(32) > p > input[type="checkbox"]:checked) { --sc-c32: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(33)) { --sc-total: 33; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(33) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(33) > p > input[type="checkbox"]:checked) { --sc-c33: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(34)) { --sc-total: 34; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(34) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(34) > p > input[type="checkbox"]:checked) { --sc-c34: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(35)) { --sc-total: 35; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(35) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(35) > p > input[type="checkbox"]:checked) { --sc-c35: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(36)) { --sc-total: 36; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(36) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(36) > p > input[type="checkbox"]:checked) { --sc-c36: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(37)) { --sc-total: 37; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(37) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(37) > p > input[type="checkbox"]:checked) { --sc-c37: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(38)) { --sc-total: 38; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(38) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(38) > p > input[type="checkbox"]:checked) { --sc-c38: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(39)) { --sc-total: 39; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(39) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(39) > p > input[type="checkbox"]:checked) { --sc-c39: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(40)) { --sc-total: 40; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(40) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(40) > p > input[type="checkbox"]:checked) { --sc-c40: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(41)) { --sc-total: 41; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(41) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(41) > p > input[type="checkbox"]:checked) { --sc-c41: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(42)) { --sc-total: 42; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(42) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(42) > p > input[type="checkbox"]:checked) { --sc-c42: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(43)) { --sc-total: 43; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(43) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(43) > p > input[type="checkbox"]:checked) { --sc-c43: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(44)) { --sc-total: 44; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(44) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(44) > p > input[type="checkbox"]:checked) { --sc-c44: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(45)) { --sc-total: 45; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(45) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(45) > p > input[type="checkbox"]:checked) { --sc-c45: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(46)) { --sc-total: 46; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(46) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(46) > p > input[type="checkbox"]:checked) { --sc-c46: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(47)) { --sc-total: 47; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(47) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(47) > p > input[type="checkbox"]:checked) { --sc-c47: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(48)) { --sc-total: 48; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(48) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(48) > p > input[type="checkbox"]:checked) { --sc-c48: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(49)) { --sc-total: 49; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(49) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(49) > p > input[type="checkbox"]:checked) { --sc-c49: 1; }
+
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(50)) { --sc-total: 50; }
+.callout[data-callout="study-check"]:has(> .callout-content > ul:first-of-type > li.task-list-item:nth-child(50) > input[type="checkbox"]:checked, > .callout-content > ul:first-of-type > li.task-list-item:nth-child(50) > p > input[type="checkbox"]:checked) { --sc-c50: 1; }
+
+
+
+/* 圆角方形：使用 Obsidian 系统默认圆角 */
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > input[type="checkbox"],
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > p > input[type="checkbox"] {
+  border-radius: var(--checkbox-radius, 3px) !important;
+}
+
+/* 选中后：蓝底白勾 */
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > input[type="checkbox"]:checked,
+.callout[data-callout="study-check"]
+> .callout-content > ul
+> li.task-list-item > p > input[type="checkbox"]:checked {
+  background-color: var(--sc-blue) !important;
+  border-color: var(--sc-blue) !important;
+}
+
+.callout[data-callout="study-check"] {
+  --sc-blue: var(--link-color, #0066ff) !important;
+}

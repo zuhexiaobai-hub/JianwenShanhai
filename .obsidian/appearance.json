@@ -1,15 +1,24 @@
 {
-  "accentColor": "#0161fd",
+  "accentColor": "#007aff",
   "baseFontSize": 16,
   "baseFontSizeAction": false,
-  "textFontFamily": "",
+  "textFontFamily": "Anthropic Sans,Songti SC",
   "floatingNavigation": true,
   "showRibbon": true,
   "monospaceFontFamily": "",
   "enabledCssSnippets": [
     "formula-scroll",
+    "callout-rounded",
+    "sidebar-gradient",
+    "list-top-spacing",
+    "wider-spaces",
+    "study-check",
+    "songti-bold",
     "horizontal-table",
-    "callout-rounded"
+    "link-style",
+    "icon-box"
   ],
-  "theme": "moonstone"
+  "theme": "system",
+  "cssTheme": "",
+  "interfaceFontFamily": "Anthropic Sans"
 }

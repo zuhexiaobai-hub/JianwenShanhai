@@ -1,0 +1,13 @@
+/* Width and spacing can be adjusted here. */
+.markdown-rendered p.equals-short-divider {
+    display: block;
+    width: 35%;
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 1.2em 0;
+    border: 0;
+    border-top: 1px solid var(--background-modifier-border);
+    background: none;
+    box-shadow: none;
+}

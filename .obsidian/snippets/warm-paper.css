@@ -1,0 +1,36 @@
+body.theme-light {
+  /* 正文：淡纸黄 */
+  --background-primary: #f6edd6;
+  --background-primary-alt: #f1e6cd;
+
+  /* 侧边栏：稍深的纸黄 */
+  --background-secondary: #ede1c5;
+  --background-secondary-alt: #e8dabc;
+
+  /* 输入框与代码块 */
+  --background-modifier-form-field: var(--background-primary);
+  --code-background: var(--background-primary-alt);
+}
+
+
+/* 纸黄色页面：加深表格线和分隔线 */
+body.theme-light {
+  --table-border-color: #b5a586;
+  --hr-color: #b5a586;
+}
+
+/* 覆盖可能由其他片段单独设置的表格线颜色 */
+body.theme-light .markdown-rendered :is(th, td) {
+  border-color: #b5a586 !important;
+}
+
+/* 阅读模式、实时预览中的水平分隔线 */
+body.theme-light .markdown-rendered hr,
+body.theme-light .cm-line hr {
+  border-color: #b5a586 !important;
+}
+
+/* === 插件生成的短细横线 */
+body.theme-light .markdown-rendered p.equals-short-divider {
+  border-top-color: #b5a586 !important;
+}

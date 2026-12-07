@@ -1,0 +1,471 @@
+\documentclass[11pt a4paper, oneside]{article}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,amsbsy}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{lastpage}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+
+%去点操作
+\usepackage{xpatch}  
+\makeatletter  
+\xpatchcmd{\@thm}{\thm@headpunct{.}}{\thm@headpunct{\ }}{}{}
+\makeatother
+
+\newtheorem{thm}{\indent $\bm{Theorem}$}[section]
+\newtheorem{lem}{\indent $\bm{Lemma}$}[section]
+\newtheorem{eg}{\indent $\bm{example}$}[section]
+\newtheorem{cor}{\indent $\bm{corollary}$}[section]
+\newtheorem{defi}{\indent $\bm{Definition}$}[section]
+\newtheorem{prop}{\indent $\bm{propsition}$}[section]
+\newtheorem{remark}{\indent $\bm{Remark}$}[section]
+\newtheorem{pro}{\indent $\bm{Problem}$}[section]
+
+\geometry{left=3.18cm,right=3.18cm,top=2.54cm,bottom=2.54cm}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Blossoms growing all along the road}
+\rhead{sieve}
+\cfoot{I will wait for you foever}
+
+\title{\textbf{Sieve Review}}
+\author{zu he da hei bu shi nu}
+\date{2025.10.2}
+
+
+
+
+\begin{document}
+	\maketitle
+	\tableofcontents
+	\newpage
+	
+	\section{Sieve Method}
+	\subsection{Introduction}
+	%\setlength{\parindent}{2em}Fundamental principle
+	Any arithmetical sieve (in our sense of the word) is based on the following idea: Given a finite integer sequence $\mathcal{A}$, sequence $\mathcal{P}$ of primes and a number $z(\ge 2)$, if we remove from $\mathcal{A}$ all those elements that are divisible by primes of $\mathcal{P}$ less than $z$, then the residual members of $\mathcal{A}$ can have prime divisors from $\mathcal{P}$ only if these are larger than $z$; even more, each unsifited element of $\mathcal{A}$ has only few such prime divisors ($z$ is not too small compared with $\max_{a \in \mathcal{A}}|a|$). The object of any sieve is to estimate the number $S(\mathcal{A};\mathcal{P},z)$, of unsifted elements of $\mathcal{A}$, or of some weighted form of this number.\par
+	
+	There are many arithmetical investigations in which it suffices to have a good upper bound for a classic example: $Brun-Titchmarsh$ inequality; we establish several general upper bounds of $S(\mathcal{A};\mathcal{P},z)$ under various weak sets of condition; we also work out application.\par
+	
+	Other investigations require an asymptotic formula for $S(\mathcal{A};\mathcal{P},z)$, but in general this is extremely difficult if not hopeless problem; nevertheless, we do obtain such formulae, only to rather weak conditions, essentially
+	\[ \frac{\log|\mathcal{A}|}{\log z} \to \infty \]
+	(i.e. provided that $z$ is not too large: We shall make everything precise). Such asymptotic formulae are known in the literature as fundamental lemmas.\par
+	
+	Finally, some problems require lower bounds(positive) for $S(\mathcal{A};\mathcal{P},z)$ for appropriate sequences $\mathcal{A}$ and  with large $z$. We shall show how to obtain such lower bounds and how, in a wide variety of applications, the effectiveness of these lower bounds can be enhanced quite dramatically by means of combinatorial weighting procedures.\par
+	The first devise an effective sieve method that goes substantially beyond the sieve of Eratosthenes was Viggo Brun, and we hope that our exposition of Brun's sieve demonstrates how powerful and fruitful a method it is today.Brun sieve is heavily combinatorial in character (most sieves share this property, at any rate to some degree); its complicated structure and Brun's own early accounts tended to discourage closer study and it is fair to say that only a small number of experts ever mastered its technique or realized its full potential.Hardy and Littlewood used Brun's sieve only once, to derive an early version of the $Brun-Titchmarsh$ inequality; and Hardy expressed the opinion that Brun's sieve did not seem sufficiently powerful or sufficiently profound to lead to a solution of Goldbach's Problem. Landau left Brun's manuscript untouched in his drawer for six years, until he saw Schnirelmann's skilful use of it in his proof that the primes form a basis for the natural numbers $>2$. When he wrote up an account of both, Brun's upper bound sieve and Schirelmann's theorems, he confessed:``Ich publizierediese Darstellung; denn selbst ich hatte mich bisher nie der Mühe unterzogen, Herrn Brun's Originalarbeit genau durch-zuarbeiten". It is probably true to say of number theory as of other mathematical disciplines that it was slow to accept the power of combinatorial methods; it is certain that Brun's ideas did not recieve the attention they deserved. By a strange and, under the circumstances, perverse chance when, in the late forties, Berkeley Rosser discovered an important refinement of the Brun sieve his discovery remained unpublished for more than twemty years, and even now there is no account of his theory at the level of generality of which it is capable. Neverless, we believe that the Brun approach is not exhausted even when bearing in mind Rosser's sieve, and for reason we have dwelt at some length on an exposition of his combinatorial ideas, without embroidering these too much with technical subtleties.\par
+	Selberg published an account of his upper bound sieve in a short paper in 1947; and subsequently he indicated its place in the construction of lower bound sieves in several important expository articles, without actually ever publishing any details. The first attempts to supply these were made in the fifties, in Russia (notably by A.I.Vinogradov, Levin and Barban) but it is probably fair to say that Ankeny and Onishi in 1964, Jurkat and Richert in 1965, and Buchstab in the same year, were the first to exploit fully the power inherent in Selberg's method;moreover, each of these seminal papers introduced (different) combinatorial embellishments which have vastly improved the power of the Selberg sieve, f and probably contain the seeds of further progress. These combinatorial ideas are of two kinds: there is the use and iteration of combinatorial identities, a method that was pioneered in this context by Buchstab (already in association with Brun's sieve) and is also implicit in Rosser's work as well as in Selberg's survey lectures; and there is the introduction of weighted sieves for which the pioneering credit must go to Kuhn. The design of weighted sieves is still at the stage of trial and error; a systematic theory should be the objective of future research.
+	
+	\subsection{The sequence $\mathcal{A}$}
+	The sieve method deals with estimates for the number of elements in a(finite) sequence $\mathcal{A}$ that are not divisible by any prime number of a set $\mathcal{P}$ of primes.\par
+	We consider a finite sequence 
+	\[
+	\mathcal{A}=\{a: \cdots \}
+	\]
+	of (not necessarily distinct and not necessarily positive) integers, where the defining properties of $\mathcal{A}$ will be entered in the space indicated by the dots.The problems we deal with require that $\mathcal{A}$ depends on certain parmeters that may vary; it will always be the case that each admissible chice of the parameters is such to keep $\mathcal{A}$ finite. Clearly it will be important to us, as far as possible, to make the parameters explicit in our caculations. For our purposes the most improtant are those that occur in the basic information we have to have about $\mathcal{A}$: thus the number of the elements in
+	\[
+	\mathcal{A}_d \coloneqq \{a \in \mathcal{A}:d|a\}
+	\]
+	i.e. the number of elements in $\mathcal{A}$ that are divisible by a squarefree inter $d$, we shall denote by $|\mathcal{A}_d|$. For $d=1$, this is the number
+	\[
+	|\mathcal{A}|=|\{a: \cdots \}|
+	\]
+	of the elements in $\mathcal{A}$.\par
+	It is a familiar experience in arithmetical investigations to use, instead of the exact number 1$|\mathcal{A}|$ of elements in $\mathcal{A}$, a convenient close approximation $X$ to $|\mathcal{A}|$. We shall require
+	\[
+	X>1 \tag{2.1}
+	\]
+	and we write 
+	\[
+	r_1 \coloneqq |\mathcal{A}|-X \tag{2.2}
+	\]
+	for the remainder. Next, for each prime $p$ we choose $\omega_0(p)$ so that $\frac{\omega_0(p)}{p}X$, where $X$ is the number introduced in (2.2), approximates to $|\mathcal{A}_p|$, and we write the remainder as
+	\[
+	r_p \coloneqq |\mathcal{A}_p|-\frac{\omega_0(p)}{p}X \;\; (\text{for all} \;\; p)
+	\]
+	With these choices of $X$ and $\omega_0(p)$ we now define, for each squarefree $d$,
+	\[
+	\omega_0(1)=1,\;\; \omega_0(d)=\prod_{p|d}\omega_0(p)\;\; (\mu(d) \neq 0)
+	\]
+	so that $\omega_0(d)$ is a multiplicative function. We then introduce
+	\[
+	r_d \coloneqq |\mathcal{A}_d|-\frac{\omega_0(d)}{d}X\;\; (\mu(d) \neq 0)
+	\]
+	Obviously these choices can be made in various ways, but, as one might expect, it will turn out thr smaller $|r_d|$ is, the better our result will be.
+	
+	
+	\subsection{The sifting set $\mathcal{P}$ and sifting function $S$}
+	We now introduce a set
+	\[
+	\mathcal{P}=\{p: \cdots\}
+	\]
+	of primes, and we denote its complement with respect to the set of all primes by $\overline{\mathcal{P}}$. $\mathcal{P}$ will usually be infinite, and often it simply consists of all primes not dividing some integers $K$, in this latter case we may write
+	\[
+	\mathcal{P}=\mathcal{P}_K=\{p: p \nmid K\}
+	\]
+	so that in this notation $\mathcal{P}_1$ is the set which consists of all primes. In our theory a special role is played by truncation of $\mathcal{P}$, i.e. sets of the type
+	\[
+	\{p: p \in \mathcal{P},p<z \}
+	\]
+	where $z$ is a real number satisfying $z \ge 2$, and in this connection we introduce
+	\[
+	P(z)=\prod_{p<z\;p \in \mathcal{P}}p
+	\]\par
+	The sieve problem is to estimate the sifting function
+	\[
+	S(\mathcal{A},\mathcal{P},z)=|\{a:a \in \mathcal{A},(a,P(z))=1\}|
+	\]
+	In fact, we shall need to study also the more general sifting function
+	\[
+	S(\mathcal{A}_q,\mathcal{P},z)=|\{a:a \in \mathcal{A}_q,(a,P(z))=1\}|
+	\]
+	where $q$ is a natural number satisfying
+	\[
+	\mu(q) \neq 0,\; (q,P(z))=1,\; (q,\overline{\mathcal{P}})=1
+	\]
+	Clearly $S(\mathcal{A},\mathcal{P},z)=S(\mathcal{A}_1,\mathcal{P},z)$.\par
+	The special importance of the primes of $\mathcal{P}$ now carries with it the implication that, for a suitable description of the divisibility properties of $\mathcal{A}$ relative to $\mathcal{P}$, it will be natural to swich from the function $\omega_0$ to the arithmetic function $\omega$ defined by
+	\[
+	\omega(p)=\left\{
+	\begin{matrix}
+		\omega_0(p) & p \in \mathcal{P} \\
+		0 & p \in \overline{\mathcal{P}}
+	\end{matrix}\right.
+	\]
+	and extended to the set of all squarefree by 
+	\[
+	\omega(1)=1,\; \omega(d)=\prod_{p|d}\omega(p)\;\; (\mu(d) \neq 0)
+	\]
+	Correspondingly we introduce (c.f.(2.5))
+	\[
+	R_d=|\mathcal{A}_d|-\frac{\omega(d)}{d}X \;\; (d\; squarefree)
+	\]\par
+	With the new function $\omega$ we form the product
+	\[
+	W(z) \coloneqq \prod_{p<z}\left(1-\frac{\omega(p)}{p}\right)
+	\]
+	we shall now require, as the first of a series of basic conditions need to impose
+	\[
+	0 \le \frac{\omega(p)}{p} \le 1-\frac{1}{A_1}\tag{$\Omega_1$} 
+	\] 
+	for some suitable constant $A_1 \ge 1$. In most case this will be used in the form 
+	\[
+	1 \le \frac{1}{1-(\omega(p)/p)} \le A_1
+	\]
+	Further, we introduce the multiplicative function
+	\[
+	g(d) \coloneqq \frac{\omega(d)}{d\prod_{p|d}(1-(\omega(p)/p))},\;\; \mu(d) \neq 0
+	\]
+	note that, the product in the denominator is uniformly bound away from $0$. By the definition of $g$, we have
+	\[
+	g(d)=0 \;\; \text{if and only if} \;\; \omega(d)=0  \tag{3.1}
+	\]\par
+	With $g$ we form
+	\[
+	G(z) \coloneqq \sum_{d<z}\mu^2(d)g(d)
+	\]
+	as well as
+	\[
+	G(x,z) \coloneqq \sum_{d<x,d|P(z)}g(d)
+	\]
+	where $x$ is a real number satisfying $x>0$. We note that $G(x,z)=G(x)$ if $z \ge x$, and in particular that $G(z,z)=G(z)$. 
+	
+	
+	\subsection{The Sieve of Eratosthenes-Legendre}
+	One particularly simple, and indeed natural, approach to a sieve problem is through the use of Möbius Inversion. We have
+	\[
+	S(\mathcal{A},\mathcal{P},z)=\sum_{a \in \mathcal{A},(a,P(z))=1}1=\sum_{a \in \mathcal{A}}\left[\frac{1}{(a,P(z))}\right]=\sum_{a \in \mathcal{A}}\sum_{d|(a,P(z))}\mu(d)
+	\]\par
+	Suppose that
+	\[
+	|R_d| \le \omega(d) \;\; \text{if} \; \mu(d) \neq 0, \; (d,\overline{\mathcal{P}})=1 \tag{R}
+	\]
+	and also that
+	\[
+	\omega(p) \le A_0 \tag{$\Omega_0$}
+	\]\
+	If $(q,P(z))=1$, which implies that $(q,d)=1$ in the calculation below, we have
+	\[
+	S(\mathcal{A}_q,\mathcal{P},z)=\sum_{a \in \mathcal{A}_q}\sum_{d|a,d|P(z)}\mu(d)=\sum_{d|P(z)}\mu(d)\sum_{a \in \mathcal{A}_q,d|a}1=\sum_{d|P(z)}\mu(d)|\mathcal{A}_{qd}|
+	\]
+	since $q$ is squarfree,
+	\[
+	S(\mathcal{A}_q,\mathcal{P},z)=\sum_{d|P(z)}\mu(d)\left(\frac{\omega(qd)}{qd}+R_{qd}\right)
+	\]
+	also, $\omega$ is a multiplicative function,therefore
+	\[
+	\sum_{d|P(z)}\mu(d)\frac{\omega(d)}{d}=\prod_{p<z,p \in \mathcal{P}}\left(1-\frac{\omega(p)}{p}\right)=\prod_{p<z}\left(1-\frac{\omega(p)}{p}\right)
+	\]
+	if we put $q=1$ and impose the condition (R) and ($\Omega_0$), we have, for every $R_d$ under consideration $|R_d| \le A_0^{v_p(d)}$
+	and we infer that
+	\[
+	\sum_{d|P(z)}|R_d| \le \sum_{d|P(z)}A_0^{v_p(d)}=\prod_{p|P(z)}(1+A_0) \le (1+A_0)^{\pi(z)} \le (1+A_0)^z
+	\]
+	This proves below. We have now obtained
+	\begin{thm}
+		We have
+		\[
+		S(\mathcal{A}_q,\mathcal{P},z)=\frac{\omega(q)}{q}XW(z)+\theta\sum_{d|P(z)}|R_{qd}|
+		\]
+		if conditions (R) and ($\Omega_0$) are satisfied, we have also that
+		\[
+		S(\mathcal{A},\mathcal{P},z)=XW(z)+\theta(1+A_0)^z
+		\]
+		where $|\theta| \le 1$.
+	\end{thm}
+	A noteworthy feature of the first equation is that hold without any condition on $\mathcal{A}$ and $\mathcal{P}$. We might note also that the condition $(q,\overline{\mathcal{P}})=1$ has not been used here.
+	
+	
+	\subsection{Application}
+	Consider example 1: clearly,
+	\[
+	S(\{n:n \le x\},\mathcal{P}_1,z) \le x\prod_{p<z}\left(1-\frac{1}{p}\right) +2^z
+	\]\par
+	Since $z>\sqrt{x}$ would make the second term on the right far too big. However, for an upper estimate of $\pi(x)$ we may argue as follows: in $S(\{n:n \le x\},\mathcal{P}_1,z)$ all primes of the interval $[z,x]$ are certainly counted so that
+	\[
+	\pi(x) \le S(\{n:n \le x\},\mathcal{P}_1,z)+z
+	\]
+	for any $2 \le z \le x$. Using the well-known estimate
+	\[
+	\prod_{p<z}\left(1-\frac{1}{p}\right) \ll \frac{1}{\log z}
+	\]
+	we now obtain
+	\[
+	\pi(x) \ll \frac{x}{\log z}+2^z
+	\]
+	and the choice of $z=\log x$ yields
+	\[
+	\pi(x) \ll \frac{x}{\log\log x}
+	\]
+	as $x \to \infty$.
+	
+	
+	\subsection{Note: Mertens' theorem}
+	We begin by deriving an asymptotic formula for
+	\[
+	V(z) \coloneqq \prod_{p<z}\left(1-\frac{1}{p}\right)
+	\]\par
+	In the previous section, we only mention an upper bound for this product. It is easy to derive the asymptotic formula for it, and we do it below. However, to determine the constants explicitly in the formula will involve an application of some properties of the Riemann zeta function $\zeta(s)$. Most motably, we will need to use the fact that $\zeta(s)$ can be extanded analytically to the region $\mathrm{Re}(s)>0$, apart from a simple pole at $s=1$ with residue 1.\par
+	We write 
+	\[
+	-\log V(z)=\sum_{p<z}\frac{1}{p}+\sum_{k \ge 2,p<z}\frac{1}{kp^k}
+	\]
+	and since
+	\[
+	\sum_{k \ge 2,p<z}\frac{1}{kp^k} \le \sum_{p<z}\sum_{k \ge 2}\frac{1}{p^k}=\sum_{p<z}\frac{1}{p(p-1)}
+	\]
+	we may write
+	\[
+	\sum_{k \ge 2,p<z}\frac{1}{kp^k}=\sum_{k \ge 2,p}\frac{1}{kp^k}-\sum_{k \ge 2,p \ge z}\frac{1}{kp^k}=c_0+\mathcal{O}\left(\frac{1}{z}\right)
+	\]
+	where
+	\[
+	c_0=-\sum_{p}\left(\log\left(1-\frac{1}{p}\right)+\frac{1}{p}\right)
+	\]
+	and
+	\[
+	\sum_{k \ge 2,p \ge z}\frac{1}{kp^k} \le \sum_{p \le z}\frac{1}{p(p-1)}=\mathcal{O}\left(\frac{1}{z}\right)
+	\]
+	Then using the well-known estimate
+	\[
+	\sum_{p < z}\frac{1}{p}=\log\log z+c_1+\mathcal{O}\left(\frac{1}{z}\right)
+	\]
+	Thus
+	\[
+	\prod_{p<z}\left(1-\frac{1}{p}\right)=\exp \{\log V(z)\}=\frac{e^{-(c_0+c_1)}}{\log z}\left(1+\mathcal{O}\left(\frac{1}{\log z}\right)\right)
+	\]
+	as $z \to \infty$. \par
+	By a carefully analysis, Mertens showed that $c_0+c_1=\gamma$, where $\gamma$ is Euler's constant. This is derived as follows. For $\sigma>0$ consider
+	\[
+	\zeta(1+\sigma)=\sum_{n=1}^{\infty}\frac{1}{n^{1+\sigma}}=\prod_{p}\left(1-\frac{1}{p^{1+\sigma}}\right)^{-1}
+	\]
+	Thus
+	\[
+	f(\sigma) \coloneqq \log\zeta(1+\sigma)-\sum_{p}\frac{1}{p^{1+\sigma}}=-\sum_{p}\left(\log\left(1-\frac{1}{p^{1+\sigma}}\right)+\frac{1}{p^{1+\sigma}}\right)
+	\]
+	so that
+	\[
+	c_0=\lim_{\sigma \to 0}f(\sigma )
+	\]
+	By using partial summation, we can obtain the following estimate easily
+	\[
+	\zeta(1+\sigma)=\frac{1}{\sigma}+\mathcal{O}(\sigma )
+	\]
+	for $\sigma>0$, so we know that
+	\[
+	\log\zeta(1+\sigma)=\log\frac{1}{\sigma}+\mathcal{O}(\sigma)
+	\]
+	Put
+	\[
+	H(x) \coloneqq \sum_{n \le x}\frac{1}{n}, \;\; p(x) \coloneqq \sum_{p \le x}\frac{1}{p}
+	\]
+	Then by partial summation,
+	\[
+	\sum_{p}\frac{1}{p^{1+\sigma}}=\sigma\int_{1}^{\infty}\frac{p(u)}{u^{1+\sigma}}\mathrm{d}u=\sigma\int_{0}^{\infty}p(e^t)e^{-\sigma t}\mathrm{d}t
+	\]
+	Similarly,
+	\[
+	\log\zeta(1+\sigma)=\sigma\int_{0}^{\infty}H(t)e^{-\sigma t}\mathrm{d}t+\mathcal{O}(\sigma )
+	\]
+	Hence
+	\[
+	f(\sigma )=\sigma\int_{0}^{\infty}e^{-\sigma t}(H(t)-p(e^t))\mathrm{d}t+\mathcal{O}(\sigma )
+	\]
+	Then according to the asymptotic formula of $H(t)$ and $p(e^t)$, we deduce
+	\begin{align*}
+		f(\sigma )&=\sigma\int_{0}^{\infty}e^{-\sigma t}\left(\gamma-c_1+\mathcal{O}\left(\frac{1}{t+1}\right)\right)\mathrm{d}t+\mathcal{O}(\sigma )  \\
+		&=\gamma-c_1+\mathcal{O}(\sigma )
+	\end{align*}
+	Letting $\sigma \to 0$ gives
+	\[
+	f(0)=c_0=\gamma-c_1
+	\]
+	This proves:
+	\begin{thm}
+		\[
+		V(z)=\prod_{p<z}\left(1-\frac{1}{p}\right)=\frac{e^{-\gamma}}{\log z}\left(1+\mathcal{O}\left(\frac{1}{\log z}\right)\right)
+		\]
+		as $z \to \infty$.
+	\end{thm}
+	
+	
+	
+	
+	\newpage
+	\section{The Simplest Selberg Upper Bound Method}
+	\subsection{The method}
+	Let $\lambda_1=1$ and let $\lambda_d\,(d \ge 2)$ be arbitrary real numbers. Selberg's sieve derives from the inequality
+	\[
+	S(\mathcal{A},\mathcal{P},z) \le \sum_{a \in \mathcal{A}}\left(\sum_{d|(a,P(z))}\lambda_d\right)^2
+	\]
+	for if $a \in \mathcal{A}$ and $(a,P(z))=1$, $d=1$ is the only divisor appearing on the right and it makes a contribution $\lambda_1=1$; whilst all the other terms on the right are non-negative. If we square and inchange the order of summation,
+	\[
+	S(\mathcal{A},\mathcal{P},z) \le \sum_{\substack{d_v|P(z) \\ v=1,2}}\lambda_{d_1}\lambda_{d_2}\sum_{\substack{a \in \mathcal{A} \\ a \equiv 0(\mathrm{mod} D)}}1, \;\; D=[d_1,d_2]
+	\]
+	with the notation introduced in section 1, it becomes
+	\[
+	S(\mathcal{A},\mathcal{P},z) \le X\sum_{\substack{d_v|P(z) \\ v=1,2}}\lambda_{d_1}\lambda_{d_2}\frac{\omega(D)}{D}+\sum_{\substack{d_v|P(z) \\ v=1,2}}|\lambda_{d_1}\lambda_{d_2}R_D| \coloneqq X\Sigma_1+\Sigma_2
+	\]
+	say.\par
+	Selberg's idea, in princicle, was to choose the numbers $\lambda_d$ in such a way that the  $\sum_v$ becomes a minimum. One way of approximating to the ideal situation is to choose 
+	\[
+	\lambda_d =0 \;\; \text{for} \;\;  d \ge z \tag{1.1}
+	\]
+	and then to choose the remaining numbers $\lambda_d\,(d \ge 2)$ in a such way that $\Sigma_1$, which is a quadratic form in the $\lambda_d$ 's, becomes a minimum. in the view of (1.1), $\Sigma_2$ does not contain too many terms.\par
+	Let us assume that ($\Omega_1$) holds. With the aid of function $g$ defined in (1.3.1) we introduce, for positive real $x$, the sum
+	\[
+	G_k(x)=\sum_{\substack{d<x \\ (d,k)=1}}\mu^2(d)g(d)
+	\]
+	Since $g(d)>0$ and $g$ is multiplicative, we know that $g(1)=1$ and hence $G(z)=G_1(z) \ge 1$. \par
+	We now define
+	\[
+	\lambda_d=\frac{\mu(d)}{\prod_{p|d}(1-\omega(p)/p)}\frac{G_d(z/d)}{G(z)}
+	\]
+	and $\lambda_1=1$. In fact, this actually minimize $\Sigma_1$ subject to these conditions, but we omit the proof temporarily and instead refer the reader to the Notes.\par
+	The caculation can be accomplished in two fairly simple stages; and it will turn out that the value of $\Sigma_1$ at is $\frac{1}{G(z)}$.\par
+	As a first step we observe that we may exclude from $\Sigma_1$ all terms for which $\omega([d_1,d_2])=0$, so that $\omega(p)$ is then non-zero for all prime divisors $p$ of both $d_1$ and $d_2$ ($d_v|P(z)$). Therefore we obtain in $\Sigma_1$ that
+	\[
+	\omega_(d_1) \neq 0, \;\; \omega(d_2) \neq 0, \;\; \omega([d_1,d_2]) \neq 0
+	\]
+	(remember $\omega,g$ is multiplicative when $\mu(d) \neq 0$), and we write
+	\[
+	\frac{\omega(D)}{D}=\frac{\omega(d_1)\omega(d_2)}{d_1d_2}\frac{(d_1,d_2)}{\omega((d_1,d_2))}
+	\]
+	Moreover
+	\[
+	\frac{p}{\omega(p)}=1+\frac{1}{g(p)}
+	\]
+	so that if we write $(d_1,d_2)=d$ we have
+	\[
+	\frac{d}{\omega(d)}=\prod_{p|d}\left(1+\frac{1}{g(p)}\right)=\sum_{l|d}\frac{1}{g(l)} \;\; \mu(d) \neq 0
+	\]
+	Then we obtain
+	\[
+	\Sigma_1=\sum_{\substack{d_1|P(z) \\ d_2|P(z)}}\lambda_{d_1}\lambda_{d_2}\frac{\omega(d_1)\omega(d_2)}{d_1d_2}\sum_{\substack{l|d_1 \\ l|d_2}}\frac{1}{g(l)}=\sum_{\substack{l<z \\ l|P(z)}}\frac{1}{g(l)}\left(\sum_{\substack{d|P(z) \\ l|d}}\lambda_d\frac{\omega(d)}{d}\right)^2
+	\]
+	then we have $l|P(z)$ so that $(l,d/l)=1$. Then the second step, for a fixed $l$,
+	\begin{align*}
+		\sum_{l|d|P(z)}\lambda_d\frac{\omega(d)}{d} &=\sum_{l|d|P(z)}\mu(d)g(d)\frac{G_{d}(z/d)}{G(z)}=\frac{1}{G(z)}\sum_{l|d|P(z)}\sum_{\substack{m<z/d \\ (m,d)=1}}\mu(md)g(md)\mu(m) \\
+		&=\frac{1}{G(z)}\sum_{\substack{lk|P(z) \\ m<z/(lk) \\ k,l,m\,coprime}}\mu(klm)g(klm)\mu(m) \\
+		&=\frac{\mu(l)g(l)}{G(z)}\sum_{\substack{k,l,m\,coprime \\ km<z/l \\ km\,squarefree}}\mu(km)g(km)\mu(m) \\
+		&=\frac{\mu(l)g(l)}{G(z)}\sum_{\substack{n<z/l,(n,l)=1 \\ n\,squarefree}}\mu(n)g(n)\sum_{m|n}\mu(m)=\frac{\mu(l)g(l)}{G(z)}
+	\end{align*}
+	so that
+	\[
+	\sum_{l|d|P(z)}\lambda_d\frac{\omega(d)}{d}=\frac{\mu(l)g(l)}{G(z)} \;\;\;\; \text{if} \;\; 1 \le l < z \;\; \text{and} \;\; l|P(z)
+	\]
+	i.e.
+	\[
+	\Sigma_1=\frac{1}{G^2(z)}\sum_{\substack{l<z \\ l|P(z)}}g(l)=\frac{1}{G^2(z)}\sum_{l<z}\mu^2(l)g(l)=\frac{1}{G(z)}
+	\]
+	The remainder term $\Sigma_2$ can be simplified. In fact, we shall prove that the numbers $\lambda_d$ satisfied
+	\[
+	|\lambda_d| \le 1
+	\]
+	because $g$ is non-nagetive and
+	\begin{align*}
+		G(z) &=\sum_{l|d}\sum_{\substack{m<z \\ (m,d)=1}}\mu^2(m)g(m)=\sum_{l|d}\sum_{\substack{h<z/l \\ (h,d/l)=1 \\ (h,l)=1}}\mu^2(lh)g(lh) \\
+		&=\sum_{l|d}\mu^2(l)g(l)G_d(z/l) \ge \left(\sum_{l|d}\mu^2(l)g(l)\right)G_d(z/d) \\
+		&=\prod_{p|d}(1+g(p))G_d(z/d)
+	\end{align*}
+	hence
+	\[
+	G_d(z/d) \le \prod_{p|d}\left(1-\frac{\omega(p)}{p}\right)G(z)
+	\]
+	as a result we obtain
+	\[
+	\Sigma_2 \le \sum_{\substack{d_v<z \\ d_v|P(z) \\ v=1,2}}|R_{[d_1,d_2]}|
+	\]
+	and clearly
+	\[
+	|\{(d_1,d_2):[d_1,d_2]=d\}|=3^{v(d)}
+	\]
+	$v(d)=\sum_{p|d}1$. Therefore we deduced that
+	\[
+	\Sigma_2=\sum_{\substack{d_v<z \\ d_v|P(z) \\ v=1,2}}|R_{[d_1,d_2]}| \le \sum_{\substack{d<z^2 \\ d|P(z)}}3^{v(d)}|R_d|
+	\]
+	then we have
+	\begin{thm}[Selberg's simplest sieve]
+		($\Omega_1$):
+		\[
+		S(\mathcal{A},\mathcal{P},z) \le \frac{1}{G(z)}X+\Sigma_2
+		\]
+		where
+		\[
+		\Sigma_2 \le \sum_{\substack{d<z^2 \\ d|P(z)}}3^{v(d)}|R_d| \le \sum_{\substack{d<z^2 \\ (d,\overline{\mathcal{P}}}}\mu^2(d)3^{v(d)}|R_d|
+		\]
+	\end{thm}
+	We often find that our condition
+	\[
+	|R_d| \le \omega(d) \;\;\;\; \text{if} \;\; \mu(d) \neq 0 , \;\; (d,\overline{\mathcal{P}})=1  \tag{R}
+	\]
+	is satisfied, and we may then take the simplification of $\Sigma_2$ still further. We have that
+	\begin{align*}
+		\sum_{\substack{d<z^2 \\ d|P(z)}}3^{v(d)}|R_d| &\le \sum_{\substack{d<z^2 \\ d|P(z)}}3^{v(d)}\omega(d) \\
+		&\le z^2\sum_{d|P(z)}\frac{3^{v(d)}\omega(d)}{d}=z^2\prod_{p<z,p \in \mathcal{P}}\left(1+\frac{3\omega(d)}{d}\right) \\
+		&\le z^2\prod_{p<z}\left(1+\frac{\omega(p)}{p}\right)^3 \le \frac{z^2}{W^3(z)}
+	\end{align*}
+	then we have
+	\begin{thm}
+		($\Omega_1$), (R):
+		\[
+		S(\mathcal{A},\mathcal{P},z) \le \frac{X}{G(z)}+\frac{z^2}{W^3(z)}
+		\]
+	\end{thm}
+	
+	
+	\subsection{Case $\omega(d)=1$, $|R_d| \le 1$}
+	In this section, 
+	
+
+		
+	\end{document}
+	%万万不可忘记点save

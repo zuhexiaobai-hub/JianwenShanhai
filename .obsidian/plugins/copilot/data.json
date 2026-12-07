@@ -1,0 +1,805 @@
+{
+  "userId": "c705e23a-125a-40ad-98fa-e8d99b84fb27",
+  "isPaidUser": false,
+  "isPlusUser": false,
+  "entitlementToken": "",
+  "entitlementExpiresAt": 0,
+  "plusLicenseKey": "",
+  "openAIApiKey": "",
+  "openAIOrgId": "",
+  "huggingfaceApiKey": "",
+  "cohereApiKey": "",
+  "anthropicApiKey": "",
+  "googleApiKey": "",
+  "openRouterAiApiKey": "",
+  "xaiApiKey": "",
+  "mistralApiKey": "",
+  "deepseekApiKey": "",
+  "siliconflowApiKey": "",
+  "defaultChainType": "llm_chain",
+  "defaultModelKey": "",
+  "contextTurns": 15,
+  "userSystemPrompt": "",
+  "openAIProxyBaseUrl": "",
+  "stream": true,
+  "copilotFolder": "copilot",
+  "copilotRootHistory": [
+    "copilot",
+    "娱乐/copilot"
+  ],
+  "upgradedToV8FromLegacy": false,
+  "defaultSaveFolder": "copilot/copilot-conversations",
+  "defaultConversationTag": "copilot-conversation",
+  "autosaveChat": false,
+  "autoAttachActiveNote": true,
+  "defaultOpenArea": "view",
+  "defaultSendShortcut": "enter",
+  "customPromptsFolder": "copilot/copilot-custom-prompts",
+  "qaExclusions": "copilot",
+  "qaInclusions": "",
+  "chatNoteContextPath": "",
+  "chatNoteContextTags": [],
+  "debug": false,
+  "maxSourceChunks": 30,
+  "enableInlineCitations": true,
+  "groqApiKey": "",
+  "activeModels": [],
+  "lexicalSearchRamLimit": 100,
+  "promptUsageTimestamps": {},
+  "promptSortStrategy": "timestamp",
+  "chatHistorySortStrategy": "recent",
+  "projectsFolder": "copilot/projects",
+  "defaultConversationNoteName": "{$topic}@{$date}_{$time}",
+  "inlineEditCommands": [],
+  "projectList": [],
+  "lastDismissedVersion": "4.1.0",
+  "lastShownStartupVersion": "4.1.1",
+  "passMarkdownImages": true,
+  "enableAutonomousAgent": true,
+  "enableCustomPromptTemplating": true,
+  "enableSelfHostMode": false,
+  "enableMiyo": false,
+  "enableMiyoSearchSkill": true,
+  "miyoSearchAll": false,
+  "miyoExtraSearchFolders": [],
+  "miyoSearchMaxResults": 20,
+  "miyoSearchMaxVariants": 2,
+  "relevantNotesLiveUpdate": true,
+  "miyoServerUrl": "",
+  "selfHostSearchProvider": "firecrawl",
+  "firecrawlApiKey": "",
+  "perplexityApiKey": "",
+  "parallelApiKey": "",
+  "exaApiKey": "",
+  "supadataApiKey": "",
+  "enableMiyoDocumentProcessing": true,
+  "enableLexicalBoosts": true,
+  "suggestedDefaultCommands": false,
+  "autonomousAgentEnabledToolIds": [
+    "localSearch",
+    "readNote",
+    "webSearch",
+    "pomodoro",
+    "youtubeTranscription",
+    "writeFile",
+    "editFile",
+    "updateMemory"
+  ],
+  "reasoningEffort": "low",
+  "verbosity": "medium",
+  "memoryFolderName": "copilot/memory",
+  "enableRecentConversations": true,
+  "maxRecentConversations": 30,
+  "enableSavedMemory": true,
+  "quickCommandIncludeNoteContext": true,
+  "autoAcceptEdits": false,
+  "diffViewMode": "split",
+  "userSystemPromptsFolder": "copilot/system-prompts",
+  "defaultSystemPromptTitle": "",
+  "autoCompactThreshold": 128000,
+  "convertedDocOutputFolder": "",
+  "agentMode": {
+    "byok": {},
+    "activeBackend": "codex",
+    "backends": {
+      "codex": {
+        "defaultModel": {
+          "baseModelId": "gpt-6.1-sol",
+          "effort": "low"
+        },
+        "defaultMode": "default"
+      }
+    },
+    "debugFullFrames": true,
+    "offerFeedbackCards": true,
+    "notificationSound": true,
+    "notificationSoundId": "piano",
+    "skills": {
+      "folder": "copilot/skills",
+      "builtinPreferences": {
+        "copilot-web-search": {
+          "disabled": true
+        },
+        "copilot-web-fetch": {
+          "disabled": true
+        },
+        "obsidian-markdown": {
+          "disabledAgents": [
+            "claude"
+          ]
+        },
+        "obsidian-bases": {
+          "disabledAgents": [
+            "claude"
+          ]
+        },
+        "json-canvas": {
+          "disabledAgents": [
+            "claude",
+            "codex"
+          ]
+        }
+      }
+    },
+    "deviceProfiles": {
+      "6439dd15-3493-4ab6-b0f7-54a7cfb541bf": {
+        "codex": {
+          "binaryPath": "/Users/zuhexiaobai/.obsidian-copilot/codex/2.7.0/codex-acp",
+          "binaryVersion": "2.7.0",
+          "binarySource": "managed"
+        },
+        "opencode": {
+          "binaryPath": "/Users/zuhexiaobai/.obsidian-copilot/opencode/2.2.7/bin/opencode",
+          "binaryVersion": "2.2.7",
+          "binarySource": "managed",
+          "probeSessionId": "ses_e06934279ffe9B3HYMvAKQqXiD"
+        }
+      }
+    }
+  },
+  "providers": {
+    "5d998348-9e14-4a8a-9415-1aa382846bef": {
+      "providerType": "anthropic",
+      "displayName": "Claude",
+      "origin": {
+        "kind": "agent",
+        "agentType": "claude"
+      },
+      "requiresApiKey": false,
+      "providerId": "5d998348-9e14-4a8a-9415-1aa382846bef",
+      "addedAt": 1793786585563,
+      "apiKeyKeychainId": null
+    },
+    "55653c4b-b9cc-4f67-b1df-f83fbc024d51": {
+      "providerType": "openai-compatible",
+      "displayName": "Codex",
+      "origin": {
+        "kind": "agent",
+        "agentType": "codex"
+      },
+      "requiresApiKey": false,
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "addedAt": 1793787232995,
+      "apiKeyKeychainId": null
+    },
+    "b34179d1-7e3d-4c53-9eda-47d4f5433d39": {
+      "providerType": "openai-compatible",
+      "displayName": "OpenCode",
+      "origin": {
+        "kind": "agent",
+        "agentType": "opencode"
+      },
+      "requiresApiKey": false,
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "addedAt": 1795186015638,
+      "apiKeyKeychainId": null
+    }
+  },
+  "configuredModels": [
+    {
+      "providerId": "5d998348-9e14-4a8a-9415-1aa382846bef",
+      "info": {
+        "id": "default",
+        "displayName": "Default (recommended)",
+        "description": "Use the default model (currently Opus 5.5) · $4/$20 per Mtok"
+      },
+      "configuredModelId": "e8d63844-1223-4d05-a398-122c6af4c3ec",
+      "configuredAt": 1793786590566
+    },
+    {
+      "providerId": "5d998348-9e14-4a8a-9415-1aa382846bef",
+      "info": {
+        "id": "opus",
+        "displayName": "Opus",
+        "description": "Opus 5.5 · Best for everyday, complex tasks · $4/$20 per Mtok"
+      },
+      "configuredModelId": "f6ab599f-67ee-4edd-9f11-7800c3e688e7",
+      "configuredAt": 1793786590567
+    },
+    {
+      "providerId": "5d998348-9e14-4a8a-9415-1aa382846bef",
+      "info": {
+        "id": "sonnet",
+        "displayName": "Sonnet",
+        "description": "Sonnet 5.5 · Efficient for routine tasks · $2/$10 per Mtok"
+      },
+      "configuredModelId": "eccaadff-e9db-46d3-8486-602bde6ecf75",
+      "configuredAt": 1793786590568
+    },
+    {
+      "providerId": "5d998348-9e14-4a8a-9415-1aa382846bef",
+      "info": {
+        "id": "haiku",
+        "displayName": "Haiku",
+        "description": "Haiku 5.5 · Fastest for quick answers · $0.10/$0.50 per Mtok ($0.50/$2.50 for prompts over 100k)"
+      },
+      "configuredModelId": "f6a87e64-9ef7-4010-a6c0-a9e773fa3ba5",
+      "configuredAt": 1793786590568
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6.1-sol",
+        "displayName": "6.1 Sol",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-09-29",
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.1,
+          "cacheWrite": 2.5
+        },
+        "description": "Previous generation model for coding and everyday work."
+      },
+      "configuredModelId": "ee6c3960-fcf8-41de-a85b-2bd6dc3279d0",
+      "configuredAt": 1793787235547
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6-astra",
+        "displayName": "6 Astra",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-09-04",
+        "cost": {
+          "input": 10,
+          "output": 50,
+          "cacheRead": 1
+        },
+        "description": "Previous generation model for complex coding and professional work."
+      },
+      "configuredModelId": "0304a56d-7856-4475-88bd-ba4764056da7",
+      "configuredAt": 1793787235547
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6-sol",
+        "displayName": "6 Sol",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-09-22",
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.2,
+          "cacheWrite": 2.5
+        },
+        "description": "Legacy model for coding and everyday work."
+      },
+      "configuredModelId": "67d4f3bd-f4f9-48ee-85e1-a9c32f3e2fc8",
+      "configuredAt": 1793787235547
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6-luna",
+        "displayName": "6 Luna",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-09-22",
+        "cost": {
+          "input": 0.1,
+          "output": 0.5,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125
+        },
+        "description": "Fast and affordable model for easier tasks."
+      },
+      "configuredModelId": "8d0b453d-c04f-48a5-a512-ce51cd8f4cbe",
+      "configuredAt": 1793787235547
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-5.6-luna",
+        "displayName": "5.6 Luna",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-07-09",
+        "cost": {
+          "input": 0.2,
+          "output": 1.2,
+          "cacheRead": 0.02
+        },
+        "description": "Legacy fast model for simpler tasks."
+      },
+      "configuredModelId": "f1df27e1-c26d-4b96-afc7-b2036148b78c",
+      "configuredAt": 1793787235548
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/big-pickle",
+        "displayName": "opencode/Big Pickle"
+      },
+      "configuredModelId": "508a8dc7-3962-4839-923a-c4635940d9e5",
+      "configuredAt": 1795186015646
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/deepseek-v4.1-flash-free",
+        "displayName": "opencode/DeepSeek V4.1 Flash Free"
+      },
+      "configuredModelId": "7003e8ac-f557-49a2-abe3-c64e0dab0ce7",
+      "configuredAt": 1795186015646
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/flint-40b-free",
+        "displayName": "opencode/Flint 40B Free"
+      },
+      "configuredModelId": "85e762a9-9744-4765-8300-0c4c53e4fc98",
+      "configuredAt": 1795186015646
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/iceman-free",
+        "displayName": "opencode/Iceman Free"
+      },
+      "configuredModelId": "df8851e1-c6dd-4424-858e-fa0ce752055c",
+      "configuredAt": 1795186015646
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/mimo-v2.6-flash-free",
+        "displayName": "opencode/MiMo-V2.6-Flash Free"
+      },
+      "configuredModelId": "af2f576f-6d8c-4796-a2f7-d39880aa49db",
+      "configuredAt": 1795186015646
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/nemotron-3.5-lightning-free",
+        "displayName": "opencode/Nemotron 3.5 Lightning Free"
+      },
+      "configuredModelId": "b0859f60-4c3d-4c28-9bc9-d62e52888224",
+      "configuredAt": 1795186015647
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/nemotron-3.5-super-vl-free",
+        "displayName": "opencode/Nemotron 3.5 Super VL Free"
+      },
+      "configuredModelId": "6ac80345-6184-4875-8696-33dea5881c8f",
+      "configuredAt": 1795186015647
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/hy4-flash-free",
+        "displayName": "opencode/Hy4 flash Free"
+      },
+      "configuredModelId": "fd1a8967-12b1-4809-8046-937ad0050890",
+      "configuredAt": 1795186020549
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/tidepool-alpha-free",
+        "displayName": "opencode/Tidepool Alpha Free"
+      },
+      "configuredModelId": "9def5be0-bdc9-40d1-ad90-79c5c723e053",
+      "configuredAt": 1795186020550
+    },
+    {
+      "providerId": "5d998348-9e14-4a8a-9415-1aa382846bef",
+      "info": {
+        "id": "claude-fable-5-2[1m]",
+        "displayName": "Fable",
+        "description": "Fable 5.2 · Most capable for your hardest and longest-running tasks · $8/$40 per Mtok"
+      },
+      "configuredModelId": "cd21e441-b7cd-4702-842e-780de43ecffb",
+      "configuredAt": 1795762436359
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/seaglass-alpha-free",
+        "displayName": "opencode/Seaglass Alpha Free"
+      },
+      "configuredModelId": "398c2abd-9b6f-43ab-905c-9913d79094b2",
+      "configuredAt": 1795762437971
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6.2-sol",
+        "displayName": "6.2 Sol",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-11-17",
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.1,
+          "cacheWrite": 2.5
+        },
+        "description": "Fast, go-to model for coding and everyday work."
+      },
+      "configuredModelId": "e1f80ce4-7c89-4307-afc6-0434ca5b10e2",
+      "configuredAt": 1796537345288
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6.2-astra",
+        "displayName": "6.2 Astra",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-11-17",
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cacheRead": 0.4,
+          "cacheWrite": 10
+        },
+        "description": "Our most capable model for complex coding and professional work."
+      },
+      "configuredModelId": "96893af0-4466-4867-82ab-ec48e78fc49d",
+      "configuredAt": 1796537345289
+    },
+    {
+      "providerId": "55653c4b-b9cc-4f67-b1df-f83fbc024d51",
+      "info": {
+        "id": "gpt-6.1-terra",
+        "displayName": "6.1 Terra",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1050000,
+          "output": 128000,
+          "input": 922000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-10-26",
+        "cost": {
+          "input": 0.25,
+          "output": 1.25,
+          "cacheRead": 0.05,
+          "cacheWrite": 0.3125
+        },
+        "description": "Efficient model that excels at visual understanding and computer use."
+      },
+      "configuredModelId": "baf54e8d-66b9-43e4-980a-0d35f0b8e37f",
+      "configuredAt": 1796537345289
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/subq-savant-1.4-free",
+        "displayName": "opencode/SubQ Savant 1.4 Free"
+      },
+      "configuredModelId": "2307232d-fbd8-4879-a770-a30c047e1cd7",
+      "configuredAt": 1796537860600
+    },
+    {
+      "providerId": "b34179d1-7e3d-4c53-9eda-47d4f5433d39",
+      "info": {
+        "id": "opencode/tinsel-alpha-free",
+        "displayName": "opencode/Tinsel Alpha Free"
+      },
+      "configuredModelId": "9448c26f-989e-4aea-aa2c-a4b5194489d3",
+      "configuredAt": 1796537860601
+    }
+  ],
+  "backends": {
+    "claude": {
+      "enabledModels": [
+        "e8d63844-1223-4d05-a398-122c6af4c3ec",
+        "f6ab599f-67ee-4edd-9f11-7800c3e688e7",
+        "eccaadff-e9db-46d3-8486-602bde6ecf75",
+        "f6a87e64-9ef7-4010-a6c0-a9e773fa3ba5"
+      ]
+    },
+    "codex": {
+      "enabledModels": [
+        "ee6c3960-fcf8-41de-a85b-2bd6dc3279d0",
+        "0304a56d-7856-4475-88bd-ba4764056da7",
+        "67d4f3bd-f4f9-48ee-85e1-a9c32f3e2fc8",
+        "8d0b453d-c04f-48a5-a512-ce51cd8f4cbe",
+        "f1df27e1-c26d-4b96-afc7-b2036148b78c"
+      ]
+    },
+    "opencode": {
+      "enabledModels": [
+        "508a8dc7-3962-4839-923a-c4635940d9e5",
+        "7003e8ac-f557-49a2-abe3-c64e0dab0ce7"
+      ]
+    }
+  },
+  "copilotPlusCatalog": {
+    "models": [
+      {
+        "id": "copilot-plus-flash",
+        "displayName": "Copilot Plus Flash",
+        "description": "The default model: fastest responses and the most quota.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "glm-5.2",
+        "displayName": "GLM-5.2",
+        "description": "A frontier open-weight model.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "glm-5.3-flash",
+        "displayName": "GLM-5.3-Flash",
+        "description": "Fast, cost-efficient coding and long-horizon agent tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "deepseek-v4-pro",
+        "displayName": "DeepSeek V4 Pro",
+        "description": "A top-tier model for the hardest reasoning and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "deepseek-v4.1-flash",
+        "displayName": "DeepSeek V4.1 Flash",
+        "description": "Fast multimodal reasoning for coding and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "mimo-v2.6-flash",
+        "displayName": "MiMo V2.6 Flash",
+        "description": "Cost-effective model for everyday use.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "minimax-m3",
+        "displayName": "MiniMax M3",
+        "description": "Long-context model for coding and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 524288
+        }
+      }
+    ],
+    "defaultEnabledIds": [
+      "copilot-plus-flash",
+      "glm-5.3-flash",
+      "deepseek-v4.1-flash"
+    ]
+  },
+  "copilotPlusModelChoices": {},
+  "connectors": [],
+  "customConnectors": [],
+  "miyoConnectionMode": "local",
+  "_keychainVaultId": "75866544",
+  "settingsVersion": 17
+}

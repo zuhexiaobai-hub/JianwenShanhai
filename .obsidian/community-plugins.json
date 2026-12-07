@@ -1,7 +1,10 @@
 [
-  "obsidian-math-plus",
   "obsidian-latex-suite",
+  "equals-short-divider",
+  "html-docs",
   "obsidian-admonition",
-  "css-editor",
-  "read-only-view"
+  "copilot",
+  "reading-math-spaces",
+  "tab-settings-enhanced",
+  "inline-icons"
 ]

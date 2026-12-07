@@ -1,0 +1,9 @@
+body {
+  --link-decoration: none;
+  --link-decoration-hover: none;
+}
+
+/* 加粗文字中的内部链接继承相同字重 */
+.markdown-rendered strong a.internal-link {
+  font-weight: inherit;
+}

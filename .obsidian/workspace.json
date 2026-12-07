@@ -1,0 +1,245 @@
+{
+  "main": {
+    "id": "d2ecb00bfaa5a48b",
+    "type": "split",
+    "children": [
+      {
+        "id": "2d0a2c1f87743e86",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d102aecb197b1453",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新标签页"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e6e698d2079bebae",
+    "type": "split",
+    "children": [
+      {
+        "id": "3cf3d18e8c2c2a98",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e1c51caf5d2f5ff3",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "6b5eca99150befe7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "1563dc01ec5aec5c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "34e5117115ea8058",
+    "type": "split",
+    "children": [
+      {
+        "id": "b07b2c5e17118aaf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c2368e34cbf42a27",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "mathhub/矩阵.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "cd77eb11ce7af749",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "mathhub/矩阵.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "8841aff92b4c270d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "06e8f2de0b794c9b",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "470086b800de9aa0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "moc/实分析/L-3.Lebesgue积分.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          },
+          {
+            "id": "61f1a21fb8e1976b",
+            "type": "leaf",
+            "state": {
+              "type": "copilot-agent-chat-view",
+              "state": {},
+              "icon": "copilot-agent",
+              "title": "Copilot Chat"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 505.74609375,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": true,
+      "templates:插入模板": true,
+      "command-palette:打开命令面板": false,
+      "random-note:开始漫游笔记": true,
+      "workspaces:管理工作区布局": true,
+      "publish:发布更改": true,
+      "bases:新建数据库": true,
+      "daily-notes:打开/创建今天的日记": false,
+      "tab-settings-enhanced:禅模式": false,
+      "copilot:Open Copilot Chat": false
+    }
+  },
+  "active": "d102aecb197b1453",
+  "lastOpenFiles": [
+    "moc/复分析/C-1复积分.md",
+    "README.md",
+    "如何向AI提问.md",
+    "漫士AI时代数学_引用来源核查.md",
+    "moc/Lie代数.md",
+    "moc/复分析/C-2解析函数级数展开.md",
+    "moc/复分析/C-3留数.md",
+    "examples/留数计算.md",
+    "moc/复分析/复分析.md",
+    "mathhub/复积分定义.md",
+    "moc/实分析/E经典Fourier分析.md",
+    "moc/运筹优化/非线性规划/README-非线性规划.md",
+    "moc/组合/组合方法基础.md",
+    "moc/组合/图论.md",
+    "moc/组合/组合几何.md",
+    "moc/数论/概率数论.md",
+    "moc/组合",
+    "moc/运筹优化/README-运筹优化.md",
+    "moc/数论/解析数论.md",
+    "moc/数论/初等数论.md",
+    "moc/数论/筛法.md",
+    "moc/实分析/A-2极限.md",
+    "moc/数论",
+    "moc/未命名未命名.md",
+    "moc/Fourier分析",
+    "moc/实分析/A-0微积分理论的一些背景.md",
+    "moc/实分析/A-4多元微积分.md",
+    "moc/实分析/A-3一元微积分.md",
+    "moc/实分析/A-1实数理论.md",
+    "moc/概率论",
+    "moc/复分析/复分析.pdf",
+    "copilot/skills/json-canvas/LICENSE",
+    "copilot/skills/json-canvas/references",
+    "copilot/skills/json-canvas",
+    "copilot/skills/obsidian-bases/LICENSE",
+    "copilot/skills/obsidian-bases/references",
+    "附件/Pasted image 20261101203836.png",
+    "附件/Pasted image 20261101201202.png",
+    "附件/Pasted image 20261101204510.png"
+  ]
+}

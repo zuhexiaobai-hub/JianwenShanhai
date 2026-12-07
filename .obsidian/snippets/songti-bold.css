@@ -1,0 +1,19 @@
+/* 阅读视图、编辑视图中的加粗文字 */
+
+/* 中文保留 Black，英文单独微调 */
+.markdown-rendered strong,
+.markdown-source-view.mod-cm6 .cm-strong {
+  font-weight: 900 !important;
+  font-variation-settings: "wght" 700 !important;
+}
+
+/* 各级标题加粗：阅读视图与编辑视图 */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) strong,
+.markdown-source-view.mod-cm6 :is(
+  .cm-header-1, .cm-header-2, .cm-header-3,
+  .cm-header-4, .cm-header-5, .cm-header-6
+) {
+  font-weight: 900 !important;
+  font-variation-settings: "wght" 700 !important;
+}

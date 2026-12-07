@@ -1,0 +1,7 @@
+/* 仅在阅读视图恢复指定空格的正文默认字体和字距.
+   基础加宽继续由原 wider-spaces.css 片段负责. */
+.markdown-preview-view .reading-math-natural-space {
+  font-family: var(--font-text) !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
+}

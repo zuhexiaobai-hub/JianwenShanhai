@@ -1,0 +1,23 @@
+{
+  "language": "auto",
+  "newTabPlacement": "after-parent",
+  "closeTabActivation": "parent",
+  "openInNewTab": false,
+  "openQuickSwitchInNewTab": true,
+  "openPanelLinkInNewTab": true,
+  "deduplicateTabs": true,
+  "enableTabColors": true,
+  "colorPalette": "morandi",
+  "colorOpacity": 0.3,
+  "enableMouseSideNav": true,
+  "historyShowCount": false,
+  "enableAutoArchive": false,
+  "autoArchiveTimeout": 30,
+  "autoArchiveMaxHistory": 100,
+  "enableFocusMode": false,
+  "enableFocusLock": false,
+  "focusLockOn": false,
+  "enableZenMode": true,
+  "closedTabsHistory": [],
+  "archivedTabs": []
+}

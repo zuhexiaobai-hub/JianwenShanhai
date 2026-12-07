@@ -1,0 +1,15 @@
+/* 缩小列表前面段落的下边距 */
+.markdown-preview-view .el-p:has(+ .el-ul) > p,
+.markdown-preview-view .el-p:has(+ .el-ol) > p,
+.markdown-preview-view p:has(+ ul),
+.markdown-preview-view p:has(+ ol) {
+    margin-bottom: 0 !important;
+}
+
+/* 设置列表与上一段之间的距离 */
+.markdown-preview-view .el-p + .el-ul > ul,
+.markdown-preview-view .el-p + .el-ol > ol,
+.markdown-preview-view p + ul,
+.markdown-preview-view p + ol {
+    margin-top: 0.25em !important;
+}

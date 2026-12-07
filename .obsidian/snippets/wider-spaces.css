@@ -1,0 +1,54 @@
+/* 两个普通空格 = 一个中文全角字。
+   适用于编辑模式：实时预览、源码模式。
+   英文和中文沿用 Obsidian 当前设置的字体。 */
+
+@font-face {
+  font-family: "HalfHanSpace";
+  src: url("data:font/woff;base64,d09GRgABAAAAAAJ4AAoAAAAAA1QAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABXAAAAC4AAABgRQBDsGNtYXAAAAGUAAAAKQAAADQADABzZ2x5ZgAAAcgAAAABAAAAAQAAAABoZWFkAAAA9AAAADYAAAA2LRi9YmhoZWEAAAEsAAAAGwAAACQDIgEuaG10eAAAAYwAAAAGAAAABgH0AABsb2NhAAABwAAAAAYAAAAGAAAAAG1heHAAAAFIAAAAEwAAACAAAwACbmFtZQAAAcwAAACaAAABWfZJPoNwb3N0AAACaAAAAA8AAAAmAAcAAAABAAAAAQAAynwYvV8PPPUAAwPoAAAAAOcBPkEAAAAA5wE+QQAAAAAAAAAAAAAAAwACAAAAAAAAeJxjYGRgYFb4b8HAwPiFAQIYGVABIwBAwQJTAHicY2BkYGBgYoABBAsKAACXAAYAeJxjYGb8wjiBgZWBhYEwYETm2AMBkFJgUGBW+G/BwMCswHACTb0CAwMA8fEFNQAAAfQAAAAAAAB4nGNgYGBiYGBgBmIRIMkIplkYFIA0CxCC+Ar//0PI/w/BfAYAT+IGfAAAAAAAAAAAAAAAAAAAAHicY2Bg4GKoY2BkAAFGBh4wCQJMDOxAHoTNzMDHIAxlszCIMChC2WxAtilQlpGFEygiweAJZTMB1SdC2cwMMgz5UDYLgwZDN5TNBmRv9kjMSfNIzAsuSExODUpNL81JLEIW0jVE5ilgUwEVY/AAWpjDkAam8xiCGQqAdDJDKkMQEKczlALlEhlwq9JlMMQpp0C0GSjqANexOtwAAHicY2BiwA9A8swAAH0ACAA=") format("woff");
+  unicode-range: U+0020;
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+/* 普通空格固定为半个中文字符的占位宽度 */
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter) {
+  font-family: "HalfHanSpace", var(--font-text);
+  letter-spacing: 0;
+  word-spacing: 0;
+  word-spacing: calc(0.5ic - 0.5em);
+}
+
+/* 数学源码、代码块及行内代码 */
+.markdown-source-view.mod-cm6 .cm-line .cm-math,
+.markdown-source-view.mod-cm6 .cm-line .cm-inline-code,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-frontmatter {
+  font-family: var(--font-monospace);
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+
+/* 阅读视图：两个普通空格 = 一个汉字 */
+.markdown-preview-view,
+.markdown-preview-view :is(p, li, h1, h2, h3, h4, h5, h6, td, th) {
+  font-family: "HalfHanSpace", var(--font-text);
+  letter-spacing: 0;
+  word-spacing: 0;
+  word-spacing: calc(0.5ic - 0.5em);
+}
+
+
+/* 代码和公式使用正常间距 */
+.markdown-preview-view :is(pre, code) {
+  font-family: var(--font-monospace);
+  word-spacing: normal;
+  letter-spacing: normal;
+}
+
+.markdown-preview-view :is(.math, mjx-container) {
+  word-spacing: normal;
+  letter-spacing: normal;
+  white-space: normal;
+}

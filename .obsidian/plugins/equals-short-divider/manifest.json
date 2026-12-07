@@ -1,0 +1,9 @@
+{
+  "id": "equals-short-divider",
+  "name": "Equals Short Divider",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Render a standalone === paragraph as a short, thin, left-aligned divider in reading view.",
+  "author": "Custom",
+  "isDesktopOnly": false
+}

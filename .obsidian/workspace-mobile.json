@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "30f27ef4c0a8e272",
+        "id": "9de27337a53b94a2",
         "type": "tabs",
         "children": [
           {
-            "id": "fd19ecb955942df1",
+            "id": "b5c7287328d76a13",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "problems/函数f'(t)-to-infty的结论.md",
+                "file": "mathhub/矩阵.md",
                 "mode": "preview",
                 "source": true,
                 "backlinks": true,
@@ -28,7 +28,55 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "函数f'(t)-to-infty的结论"
+              "title": "矩阵"
+            }
+          },
+          {
+            "id": "8fd3856552e1d5c1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "mathhub/矩阵Lie代数.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "矩阵Lie代数"
+            }
+          },
+          {
+            "id": "9a7141e395500de8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Clippings/AI冲击数学，信誉系统崩盘，数学界何去何从？.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "AI冲击数学，信誉系统崩盘，数学界何去何从？"
             }
           }
         ]
@@ -112,8 +160,7 @@
         }
       }
     ],
-    "currentTab": 0,
-    "pinned": true
+    "currentTab": 0
   },
   "right": {
     "id": "94ead29416cab95b",
@@ -125,8 +172,8 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "problems/函数f'(t)-to-infty的结论.md",
-            "collapseAll": false,
+            "file": "moc/运筹优化/线性规划基础/README-线性规划基础.md",
+            "collapseAll": true,
             "extraContext": false,
             "sortOrder": "alphabetical",
             "showSearch": false,
@@ -158,7 +205,7 @@
         "state": {
           "type": "outline",
           "state": {
-            "file": "实分析/测度论.md",
+            "file": "李代数学习框架.md",
             "followCursor": false,
             "showSearch": false,
             "searchQuery": ""
@@ -178,64 +225,82 @@
           "icon": "lucide-file-signature",
           "title": "脚注"
         }
+      },
+      {
+        "id": "6d0b48cc49075bce",
+        "type": "leaf",
+        "state": {
+          "type": "ochatting-view",
+          "state": {},
+          "icon": "lucide-ghost",
+          "title": "ochatting-view"
+        }
       }
     ],
-    "currentTab": 0
+    "currentTab": 4
   },
   "left-ribbon": {
     "hiddenItems": {
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
-      "templates:插入模板": true,
-      "command-palette:打开命令面板": false,
-      "bases:新建数据库": false,
-      "canvas:新建白板": true,
-      "workspaces:管理工作区布局": false,
-      "random-note:开始漫游笔记": false,
-      "publish:发布更改": false,
-      "markdown-importer:打开 Markdown 格式转换器": false,
-      "css-editor:Open CSS editor quick switcher": false
+      "canvas:新建白板": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": true,
+      "random-note:开始漫游笔记": true,
+      "workspaces:管理工作区布局": true,
+      "publish:发布更改": true,
+      "bases:新建数据库": true,
+      "css-editor:Open CSS editor quick switcher": false,
+      "chinese-punctuation-converter:转换标点": false,
+      "handwriting-latex:Handwriting to LaTeX": false,
+      "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "fd19ecb955942df1",
+  "active": "b5c7287328d76a13",
   "lastOpenFiles": [
-    "problems/函数f'(t)-to-infty的结论.md",
-    "实分析/L-4.符号测度与微分.md",
-    "mathhub/Jordan分解.md",
-    "实分析/L-2.可测函数.md",
-    "AI问答/符号测度与微分-kimi-K3.md",
-    "实分析/L-3.Lebesgue积分.md",
-    "实分析/L-1.测度论.md",
-    "mathhub/一般函数的Lebesgue积分.md",
-    "mathhub/L^1空间.md",
-    "AI问答/3.1-扩大研究对象-符号测度.md",
-    "mathhub/正集.md",
-    "mathhub/Hahn分解.md",
-    "mathhub/符号测度.md",
-    "mathhub/非负函数的Lebesgue积分.md",
-    "mathhub/可测函数与完备测度.md",
-    "实分析/L-0.实分析预备知识.md",
-    "线性代数.md",
-    "未知排版测试.md",
-    "实分析/扩充实数系.md",
-    "mathhub/各种收敛方式.md",
-    "mathhub/Lebesgue积分经典应用.md",
-    "mathhub/简单函数.md",
-    "AI问答/各种收敛方式from_AI.md",
-    "AI问答/chapter2_from_ChatGPT.md",
-    "AI问答/如何提问.md",
-    "AI问答/2.5-乘积测度.md",
-    "problems",
-    "methods",
-    "附件/备考-函数项级数.pdf",
-    "附件/行列式求法指南.pdf",
-    "附件/备考-级数.pdf",
-    "附件/备考-反常积分.pdf",
+    "moc/线性代数.md",
+    "README.md",
+    "娱乐/音乐.md",
+    "娱乐/MBTI.md",
+    "mathhub/矩阵Lie代数.md",
+    "AGENTS.md",
+    "Clippings/AI冲击数学，信誉系统崩盘，数学界何去何从？.md",
     "附件/复分析.pdf",
+    "如何提问.md",
+    "moc/现代代数基础.md",
+    "Clippings/Everything rhymes with porcelain - Works in Progress Magazine.md",
+    "moc/实分析/扩充实数系.md",
+    "test.md",
+    "obsidian同步GitHub.md",
+    "知识库建立.md",
+    "娱乐/现代应用数学分类.md",
+    "moc/运筹优化/非线性规划/非线性规划基本概念.md",
+    "AI问答-for-math/非线性规划第一节基本概念.md",
+    "李代数学习框架.md",
+    "课表信息与周计划框架.md",
+    "problems/对角占优矩阵可逆.md",
+    "附件/sieve.pdf",
+    "moc/常微分方程/常微分方程备考.md",
+    "moc/常微分方程",
+    "代数学习路线.md",
+    "符号测度-密度.md",
+    "moc/实分析/L-4.符号测度与微分.md",
+    "mathhub/Lebesgue分解.md",
+    "什么是凸优化.md",
+    "白板测试.canvas",
+    "examples",
+    "moc/组合基本方法",
+    "附件/3505-有限维半单李代数简明教程，苏豫才.pdf",
     "附件/见闻山海第一期.pdf",
-    "附件",
-    "AI问答",
-    "Pasted image 20260818190333.png",
-    "未命名.canvas"
+    "附件/document.tex",
+    "Clippings",
+    "moc/运筹优化/非线性规划",
+    "迭代比较的图像表达/images/parallel-orbits.svg",
+    "迭代比较的图像表达/images/parallel-orbits.png",
+    "迭代比较的图像表达/images/single-step.svg",
+    "迭代比较的图像表达/images/single-step.png",
+    "迭代比较的图像表达/images/interval-barrier.png",
+    "迭代比较的图像表达/images/interval-barrier.svg",
+    "Pasted image 20260818190333.png"
   ]
 }

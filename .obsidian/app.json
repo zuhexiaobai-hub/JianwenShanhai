@@ -48,5 +48,16 @@
   "autoPairMarkdown": true,
   "newFileFolderPath": "仓库",
   "attachmentFolderPath": "附件",
-  "newLinkFormat": "shortest"
+  "newLinkFormat": "shortest",
+  "deleteUnlinkedAttachments": "never",
+  "readableLineLength": false,
+  "focusNewTab": true,
+  "pdfExportSettings": {
+    "includeName": false,
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "smartIndentList": true
 }

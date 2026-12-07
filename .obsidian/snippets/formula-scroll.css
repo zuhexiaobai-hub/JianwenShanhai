@@ -20,3 +20,8 @@
     padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
 }
+
+/* 保持阅读模式中的行间公式不自动折行 */
+.markdown-preview-view .math-block > mjx-container {
+    white-space: nowrap;
+}

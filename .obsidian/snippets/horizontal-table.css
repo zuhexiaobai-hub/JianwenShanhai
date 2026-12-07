@@ -46,6 +46,12 @@
         var(--background-modifier-border) !important;
 }
 
+/* 去掉表格最底部横线 */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+table > tbody > tr:last-child > :is(th, td) {
+    border-bottom: none !important;
+}
+
 /* 表格按内容确定总宽度，超出屏幕时沿用局部滑动 */
 :is(.markdown-rendered, .markdown-source-view.mod-cm6) table {
     width: max-content !important;
@@ -65,4 +71,65 @@
     overflow-wrap: break-word !important;
 
     padding: 12px 12px !important;
+}
+
+
+
+/* ===== 表格与上下文的间距 ===== */
+
+body {
+  --table-context-gap: 0px;
+}
+
+/* 阅读视图：由表格外层统一控制间距 */
+.markdown-rendered .el-table {
+  margin-top: var(--table-context-gap) !important;
+  margin-bottom: var(--table-context-gap) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 清除内层重复的外边距 */
+.markdown-rendered .el-table table,
+.markdown-rendered .el-table .table-wrapper {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 清除相邻正文叠加的段落间距 */
+.markdown-rendered .el-p:has(+ .el-table) > p {
+  margin-bottom: 0 !important;
+}
+
+.markdown-rendered .el-table + .el-p > p {
+  margin-top: 0 !important;
+}
+
+/* 实时预览 */
+.markdown-source-view.mod-cm6 .cm-table-widget {
+  margin-top: var(--table-context-gap) !important;
+  margin-bottom: var(--table-context-gap) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 清除实时预览内层重复的外边距 */
+.markdown-source-view.mod-cm6 .cm-table-widget table,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+
+
+body {
+  --table-gap-top: 0px;       /* 表格与上文的间距 */
+  --table-gap-bottom: 24px;    /* 表格与下文的间距 */
+}
+
+/* 阅读视图与实时预览 */
+.markdown-rendered .el-table,
+.markdown-source-view.mod-cm6 .cm-table-widget {
+  margin-top: var(--table-gap-top) !important;
+  margin-bottom: var(--table-gap-bottom) !important;
 }

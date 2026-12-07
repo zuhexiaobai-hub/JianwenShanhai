@@ -1,0 +1,10 @@
+{
+  "syntax": {
+    "prefix": "icon"
+  },
+  "suggest": {
+    "enabled": true,
+    "alias": "i",
+    "recent": []
+  }
+}
