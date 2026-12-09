@@ -1,2 +1,6 @@
 * -linguist-detectable
 *.md linguist-detectable
+
+*.md linguist-detectable=true -linguist-documentation
+*.tex linguist-detectable=true -linguist-documentation
+*.html linguist-detectable=true -linguist-documentation
